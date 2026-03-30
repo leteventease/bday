@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/bday/static/css/main.e065122a.css",
+    "main.js": "/bday/static/js/main.5f9c64be.js",
+    "static/js/453.45a24277.chunk.js": "/bday/static/js/453.45a24277.chunk.js",
+    "index.html": "/bday/index.html",
+    "main.e065122a.css.map": "/bday/static/css/main.e065122a.css.map",
+    "main.5f9c64be.js.map": "/bday/static/js/main.5f9c64be.js.map",
+    "453.45a24277.chunk.js.map": "/bday/static/js/453.45a24277.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e065122a.css",
+    "static/js/main.5f9c64be.js"
+  ]
+}
