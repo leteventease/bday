@@ -1,38 +1,185 @@
-.App {
-  text-align: center;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
+.app {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.background {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
+  z-index: 1;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.lanterns {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.lantern-wrapper {
+  position: absolute;
+  pointer-events: auto;
+  transition: transform 0.3s ease;
+  padding: 15px; /* bigger click area for mobile */
+}
+
+.lantern-wrapper:hover,
+.lantern-wrapper:active {
+  transform: scale(1.2);
+}
+
+.text-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 3;
+  color: #fff;
+  text-shadow: 
+    0 0 20px #ffd700,
+    0 0 40px #ff8c00,
+    0 0 60px #ff4500;
+  user-select: none;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.birthday-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 8.5rem;
+  line-height: 0.85;
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: -5px;
+}
+
+.birthday-second {
+  font-size: 9.5rem;
+  margin-top: -45px;
+}
+
+/* Responsive Text */
+@media (max-width: 1024px) {
+  .birthday-text { font-size: 6rem; }
+  .birthday-second { font-size: 7rem; margin-top: -30px; }
+}
+
+@media (max-width: 600px) {
+  .birthday-text { font-size: 4.2rem; }
+  .birthday-second { font-size: 4.8rem; margin-top: -20px; }
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  z-index: 100;
+  padding: 20px;
 }
 
-.App-link {
-  color: #61dafb;
+.modal-content {
+  position: relative;
+  max-width: 580px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.vintage-paper {
+  background: linear-gradient(#fdf6e3, #f5e8c7);
+  padding: 55px 45px 65px;
+  border: 14px solid #d2b48c;
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.5),
+    inset 0 0 90px rgba(139, 69, 19, 0.12);
+  font-family: Georgia, serif;
+  color: #3c2f1f;
+  line-height: 1.78;
+  font-size: 1.28rem;
+  border-radius: 8px;
+  position: relative;
+}
+
+.vintage-paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.45), transparent 60%);
+  pointer-events: none;
+  border-radius: 8px;
+}
+
+.close-btn {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 54px;
+  height: 54px;
+  background: #fff;
+  border: 5px solid #d2b48c;
+  color: #3c2f1f;
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+  z-index: 101;
+  transition: all 0.25s;
+}
+
+.close-btn:hover {
+  transform: rotate(90deg) scale(1.1);
+  background: #ffeb3b;
+}
+
+/* Mobile adjustments for letter */
+@media (max-width: 600px) {
+  .vintage-paper {
+    padding: 40px 30px 50px;
+    font-size: 1.15rem;
   }
-  to {
-    transform: rotate(360deg);
+  .modal-content {
+    max-height: 88vh;
   }
+}
+
+.signature {
+  margin-top: 40px;
+  text-align: right;
+  font-size: 1.45rem;
+  font-style: italic;
+  color: #4a3728;
+}
+
+@keyframes lantern-float {
+  0% { filter: drop-shadow(0 0 12px #ffeb3b); }
+  100% { filter: drop-shadow(0 0 28px #ffeb3b); }
 }
